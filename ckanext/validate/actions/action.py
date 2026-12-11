@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 from frictionless import system, Resource
 from ckan.lib import uploader
@@ -10,12 +11,6 @@ from ckanext.validate.model import Validation
 from ckanext.validate.model.validation_jobs import JobStatus, ValidationJob
 from ckanext.validate.resource_hooks import is_csv_resource
 from ckanext.validate.detector import ValidateDetector
-
-
-if toolkit.check_ckan_version(min_version="2.12"):
-    # ckan.lib.files was introduced in CKAN 2.12. Import it conditionally so
-    # loading this plugin on CKAN 2.11 does not raise an ImportError.
-    from ckan.lib import files
 
 
 log = logging.getLogger(__name__)
@@ -32,8 +27,8 @@ def get_uploaded_resource_source(resource):
     location = upload.get_path(resource["id"])
     storage = getattr(upload, "storage", None)
 
-    if toolkit.check_ckan_version(min_version="2.12") and storage is not None:
-        return files.Location(location)
+    if storage is not None:
+        return (Path(storage.settings.path) / location).as_uri()
 
     return "file://" + str(location)
 
