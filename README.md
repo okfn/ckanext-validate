@@ -171,13 +171,11 @@ When a group contains more than 20 rows, only the first 20 are displayed.
 
 ## Requirements
 
-Compatibility with core CKAN versions:
+Only CKAN 2.12 is supported:
 
-| CKAN version | Compatible? |
-| ------------ | ----------- |
-| 2.10         | not tested  |
-| 2.11         | yes         |
-| 2.12         | yes         |
+| CKAN version | Compatibility |
+| ------------ | ------------- |
+| 2.12         | supported     |
 
 ## Installation
 

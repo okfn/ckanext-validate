@@ -12,7 +12,7 @@ To process the background jobs queue, use the following command:
 
 ckan -c /etc/ckan/default/ckan.ini jobs worker
 
-https://docs.ckan.org/en/2.11/maintaining/cli.html
+https://docs.ckan.org/en/2.12/maintaining/cli.html
 """
 
 
